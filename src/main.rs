@@ -22,6 +22,7 @@ async fn main() {
     );
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
+    println!("Servidor WebSocket escuchando en ws://localhost:3000/ws");
     axum::serve(listener, app).await.unwrap();
 }
 
