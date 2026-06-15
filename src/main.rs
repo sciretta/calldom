@@ -103,14 +103,25 @@ async fn handle_socket(ws: WebSocket, state: Arc<Mutex<HashMap<String, Channel>>
     let recv_task = tokio::spawn(async move {
         while let Some(Ok(msg)) = ws_receiver.next().await {
             if let Message::Binary(bin) = &msg {
+                println!(
+
+        "{} received {} bytes",
+
+        id_recv,
+
+        bin.len()
+
+    );
                 let clients = state2.lock().unwrap();
                 match id_recv.as_str() {
                     "A" => {
+                        println!("A -> B");
                         if let Some(tx_b) = &clients.get(&channel_code_recv).unwrap().b_tx {
                             let _ = tx_b.send(Message::Binary(bin.clone()));
                         }
                     }
                     "B" => {
+                        println!("B -> A");
                         if let Some(tx_a) = &clients.get(&channel_code_recv).unwrap().a_tx {
                             let _ = tx_a.send(Message::Binary(bin.clone()));
                         }
